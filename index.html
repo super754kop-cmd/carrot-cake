@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Морковный торт</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <header>Морковный торт</header>
+  <main>
+    <img src="./images/cake-main.png" alt="Морковный торт" class="recipe-image">
+    <section>
+      <h2>Ингредиенты для бисквита</h2>
+      <ol class="ingredients">
+        <li>2 чашки муки</li>
+        <li>1 чашка натёртой моркови</li>
+        <li>1 чашка сахара</li>
+        <li>4 яйца</li>
+        <li>1 ч.л. разрыхлителя</li>
+        <li>1 ч.л. корицы</li>
+        <li>1/2 чашки масла</li>
+        <li>1/2 чашки грецких орехов (по желанию)</li>
+      </ol>
+      <h2>Ингредиенты для заварного крема (кокос)</h2>
+      <ol class="ingredients">
+        <li>1 чашка кокосового молока</li>
+        <li>1/2 чашки сахара</li>
+        <li>3 желтка</li>
+        <li>1 ст.л. кукурузного крахмала</li>
+        <li>1 ч.л. ванильного экстракта</li>
+      </ol>
+    </section>
+    <section>
+      <h2>Приготовление бисквита</h2>
+      <ul class="steps">
+        <li>1. Смешайте сухие ингредиенты.<img src="./images/step-1.png" alt="Шаг 1"></li>
+        <li>2. Взбейте яйца с сахаром, добавьте масло и морковь.<img src="./images/step-2.png" alt="Шаг 2"></li>
+        <li>3. Соедините смеси.<img src="./images/step-3.png" alt="Шаг 3"></li>
+        <li>4. Выпекайте 180°C ~40 мин.<img src="./images/step-4.png" alt="Шаг 4"></li>
+      </ul>
+    </section>
+    <section>
+      <h2>Приготовление крема</h2>
+      <ul class="steps">
+        <li>1. Молоко+сахар до кипения.<img src="./images/cream-1.png" alt="Шаг 1 крем"></li>
+        <li>2. Введите желтки с крахмалом.<img src="./images/cream-2.png" alt="Шаг 2 крем"></li>
+        <li>3. Загустите, добавьте ваниль.<img src="./images/cream-3.png" alt="Шаг 3 крем"></li>
+      </ul>
+    </section>
+    <section>
+      <h2>Варианты украшения</h2>
+      <ul class="decoration-options">
+        <li>Орехи+карамель<img src="./images/decor-1.png" alt="Украшение орехи"></li>
+        <li>Ягоды+мята<img src="./images/decor-2.png" alt="Украшение ягоды"></li>
+      </ul>
+    </section>
+    <section>
+      <h2>Сборка торта</h2>
+      <img src="./images/steps-collage.png" alt="Сборка торта — коллаж" class="collage">
+    </section>
+    <section>
+      <h2>Оставьте отзыв</h2>
+      <form class="comment-form" id="comment-form">
+        <input type="text" id="comment-name" placeholder="Ваше имя" required>
+        <textarea id="comment-text" rows="4" placeholder="Ваш отзыв" required></textarea>
+        <button type="submit" class="comment-button">Отправить</button>
+      </form>
+      <div id="comments-list"></div>
+    </section>
+  </main>
+  <footer>
+    <p>Автор рецепта: Шарапова Дарья Юрьевна</p>
+  </footer>
+  <script>
+    document.getElementById("comment-form").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const name = document.getElementById("comment-name").value.trim();
+      const text = document.getElementById("comment-text").value.trim();
+      if (!name || !text) return;
+      const div = document.createElement("div");
+      div.classList.add("comment");
+      div.innerHTML = `<strong>${name}</strong>: <p>${text}</p>`;
+      document.getElementById("comments-list").appendChild(div);
+      document.getElementById("comment-name").value = "";
+      document.getElementById("comment-text").value = "";
+    });
+  </script>
+</body>
+</html>
